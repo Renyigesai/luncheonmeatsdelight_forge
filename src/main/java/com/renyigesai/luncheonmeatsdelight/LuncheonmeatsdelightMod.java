@@ -36,8 +36,8 @@ public class LuncheonmeatsdelightMod {
     public LuncheonmeatsdelightMod() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
-        ModItems.register(modEventBus);
-        ModBlocks.register(modEventBus);
+        ModItems.ITEMS.register(modEventBus);
+        ModBlocks.BLOCKS.register(modEventBus);
         ModGroup.REGISTER.register(modEventBus);
         ModFluidTypes.REGISTRY.register(modEventBus);
         ModFluids.REGISTRY.register(modEventBus);

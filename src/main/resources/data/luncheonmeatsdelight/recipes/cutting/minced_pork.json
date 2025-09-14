@@ -6,7 +6,7 @@
     }
   ],
   "tool": {
-    "item": "minecraft:stick"
+    "tag": "forge:rods"
   },
   "result": [
     {

@@ -3,8 +3,10 @@ package com.renyigesai.luncheonmeatsdelight.block;
 import com.renyigesai.luncheonmeatsdelight.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -56,21 +58,13 @@ public class CanShellSmallToastBlock extends Block {
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         ItemStack heldStack = player.getItemInHand(hand);
         Direction direction = player.getDirection().getOpposite();
-        if (level.isClientSide){
-            if (heldStack.is(ModTags.KNIVES)){
-                level.removeBlock(pos,false);
-                ItemUtils.spawnItemEntity(level, new ItemStack(ModBlocks.SMALL_TOAST.get()), (double)pos.getX() + 0.5, (double)pos.getY() + 0.3, (double)pos.getZ() + 0.5, (double)direction.getStepX() * 0.15, 0.05, (double)direction.getStepZ() * 0.15);
-                level.playSound(null, pos, SoundEvents.LANTERN_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
-                return InteractionResult.SUCCESS;
-            }
-
-        }if (heldStack.is(ModTags.KNIVES)){
+        if (isKnifeItem(heldStack)){
             level.removeBlock(pos,false);
             ItemUtils.spawnItemEntity(level, new ItemStack(ModBlocks.SMALL_TOAST.get()), (double)pos.getX() + 0.5, (double)pos.getY() + 0.3, (double)pos.getZ() + 0.5, (double)direction.getStepX() * 0.15, 0.05, (double)direction.getStepZ() * 0.15);
             level.playSound(null, pos, SoundEvents.LANTERN_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
             return InteractionResult.SUCCESS;
         }
-        return InteractionResult.FAIL;
+        return super.use(state, level, pos, player, hand, hitResult);
     }
 
     @Override
@@ -94,4 +88,9 @@ public class CanShellSmallToastBlock extends Block {
     public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos pos, PathComputationType type) {
         return false;
     }
+
+    public boolean isKnifeItem(ItemStack itemStack) {
+        return itemStack.is(ModTags.KNIVES) || itemStack.is(ItemTags.create(new ResourceLocation("forge:tools/knives")));
+    }
+
 }

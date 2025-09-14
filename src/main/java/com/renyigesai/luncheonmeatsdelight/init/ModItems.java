@@ -2,6 +2,7 @@ package com.renyigesai.luncheonmeatsdelight.init;
 
 import com.renyigesai.luncheonmeatsdelight.LuncheonmeatsdelightMod;
 import com.renyigesai.luncheonmeatsdelight.fluid.ModFluids;
+import com.renyigesai.luncheonmeatsdelight.item.LuncheonMeatItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.DeferredRegister;
@@ -46,6 +47,9 @@ public class ModItems {
 
     public static final RegistryObject<Item> LUNCHEON_MEAT_RICE_BALL = ITEMS.register("luncheon_meat_rice_ball",
             () -> new Item(new Item.Properties().food(ModFoods.LUNCHEON_MEAT_RICE_BALL)));
+
+    public static final RegistryObject<Item> LUNCHEON_MEAT_CAN = ITEMS.register("luncheon_meat_can",
+            () -> new LuncheonMeatItem(ModBlocks.LUNCHEON_MEAT_CAN.get(),new Item.Properties(),LUNCHEON_MEATS,CAN_SHELL));
 
     //luncheon_meat_rice_ball
 

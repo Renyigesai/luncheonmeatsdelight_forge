@@ -7,8 +7,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -25,22 +25,15 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import vectorwing.farmersdelight.common.utility.ItemUtils;
 
 public class FriedEggLuncheonMeatBlock extends Block {
 
     protected static final VoxelShape SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 2.0, 13.0);
-    public final Item spawnleftoverst;
     public static final IntegerProperty BITES = IntegerProperty.create("bites",0,2);
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-    public FriedEggLuncheonMeatBlock(Properties p_49795_, Item spawnleftoverst) {
+    public FriedEggLuncheonMeatBlock(Properties p_49795_) {
         super(p_49795_);
-        this.spawnleftoverst = spawnleftoverst;
         this.registerDefaultState((this.stateDefinition.any().setValue(BITES,2).setValue(FACING, Direction.NORTH)));
-    }
-
-    public ItemStack getSpawnleftovers() {
-        return new ItemStack(spawnleftoverst);
     }
 
     @Override
@@ -55,16 +48,15 @@ public class FriedEggLuncheonMeatBlock extends Block {
 
     protected InteractionResult consumeBite(Level level, BlockPos pos, BlockState state, Player playerIn, InteractionHand pHand){
         int bites = state.getValue(BITES);
-        Direction direction = playerIn.getDirection().getOpposite();
         if (bites == 0 ){
-            level.removeBlock(pos,true);
+            level.destroyBlock(pos,false);
+            Block.popResource(level,pos,new ItemStack(Items.BOWL));
             level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
-            ItemUtils.spawnItemEntity(level, this.getSpawnleftovers(), (double) pos.getX() + 0.5, (double) pos.getY() + 0.3, (double) pos.getZ() + 0.5, (double) direction.getStepX() * 0.15, 0.05, (double) direction.getStepZ() * 0.15);
             return InteractionResult.SUCCESS;
         }
         if (playerIn.canEat(false) && bites > 0){
             playerIn.getFoodData().eat(8,6.0F);
-            level.setBlock(pos, state.setValue(BITES, bites - 1), 2);
+            level.setBlock(pos, state.setValue(BITES, bites - 1), 3);
             level.playSound(null, pos, SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.8F, 0.8F);
             return InteractionResult.SUCCESS;
         }

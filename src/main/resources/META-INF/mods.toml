@@ -9,11 +9,11 @@ license = "MIT License"
 
 modId = "luncheonmeatsdelight"
 
-version = "1.20.1-1.0.4"
+version = "1.20.1-1.0.5"
 
-displayName = "Luncheon Meat s Delight"
+displayName = "Luncheon Meat's Delight"
 
-authors = "renyigesai"
+authors = "Renyigesai"
 
 description = "eat!"
 
@@ -28,5 +28,12 @@ side = "BOTH"
 modId = "minecraft"
 mandatory = true
 versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.luncheonmeatsdelight]]
+modId = "farmersdelight"
+mandatory = true
+versionRange = "[1.20.1-1.2.2,)"
 ordering = "NONE"
 side = "BOTH"

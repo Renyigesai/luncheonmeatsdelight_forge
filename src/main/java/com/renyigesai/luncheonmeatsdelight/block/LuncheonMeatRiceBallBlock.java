@@ -45,32 +45,23 @@ public class LuncheonMeatRiceBallBlock extends HorizontalDirectionalBlock {
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-//        return consumeBite(level,pos,state,player,hand);
-        if (!level.isClientSide){
-            if (!Screen.hasShiftDown()){
-                return take(level,pos,state,player);
-            }else {
-                return consumeBite(level,pos,state,player,hand);
-            }
-        }
-        if (!Screen.hasShiftDown()){
+        if (!player.isShiftKeyDown()){
             return take(level,pos,state,player);
         }else {
             return consumeBite(level,pos,state,player,hand);
         }
-//        return super.use(state,level,pos,player,hand,hitResult);
     }
 
     public InteractionResult take(Level level, BlockPos pos, BlockState state,Player player){
         int slice = state.getValue(SLICE);
         Direction direction = player.getDirection().getOpposite();
         if (slice > 1) {
-            level.setBlock(pos, state.setValue(SLICE, slice - 1), 2);
+            level.setBlock(pos, state.setValue(SLICE, slice - 1), 3);
             player.getInventory().placeItemBackInInventory(new ItemStack(ModItems.LUNCHEON_MEAT_RICE_BALL.get()));
         }else {
-            level.removeBlock(pos, true);
-            level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
+            level.removeBlock(pos, false);
             ItemUtils.spawnItemEntity(level, new ItemStack(Items.BOWL), (double) pos.getX() + 0.5, (double) pos.getY() + 0.3, (double) pos.getZ() + 0.5, (double) direction.getStepX() * 0.15, 0.05, (double) direction.getStepZ() * 0.15);
+            level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
         }
         level.playSound(null, pos, SoundEvents.WOOL_STEP, SoundSource.PLAYERS, 0.8F, 0.8F);
         return InteractionResult.SUCCESS;
@@ -78,18 +69,17 @@ public class LuncheonMeatRiceBallBlock extends HorizontalDirectionalBlock {
 
     protected InteractionResult consumeBite(Level level, BlockPos pos, BlockState state, Player playerIn, InteractionHand pHand){
         int slice = state.getValue(SLICE);
-        Direction direction = playerIn.getDirection().getOpposite();
         if (slice > 1){
             if (playerIn.canEat(false)) {
-                level.setBlock(pos, state.setValue(SLICE, slice - 1), 2);
+                level.setBlock(pos, state.setValue(SLICE, slice - 1), 3);
                 playerIn.getFoodData().eat(8, 4.0F);
                 level.playSound(null, pos, SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.8F, 0.8F);
                 return InteractionResult.SUCCESS;
             }
         }else {
-            level.removeBlock(pos, true);
+            level.destroyBlock(pos, false);
+            Block.popResource(level,pos,new ItemStack(Items.BOWL));
             level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
-            ItemUtils.spawnItemEntity(level, new ItemStack(Items.BOWL), (double) pos.getX() + 0.5, (double) pos.getY() + 0.3, (double) pos.getZ() + 0.5, (double) direction.getStepX() * 0.15, 0.05, (double) direction.getStepZ() * 0.15);
             return InteractionResult.SUCCESS;
         }return InteractionResult.FAIL;
 

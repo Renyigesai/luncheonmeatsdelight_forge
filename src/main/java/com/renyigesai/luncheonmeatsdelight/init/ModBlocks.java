@@ -5,7 +5,6 @@ import com.renyigesai.luncheonmeatsdelight.block.*;
 import com.renyigesai.luncheonmeatsdelight.fluid.ModFluids;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -23,8 +22,8 @@ public class ModBlocks {
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(ForgeRegistries.BLOCKS, LuncheonmeatsdelightMod.MODID);
 
-    public static final RegistryObject<Block> LUNCHEON_MEAT_CAN = registerBlock("luncheon_meat_can",
-            () -> new LuncheonMeatFoodBlock(BlockBehaviour.Properties.of().sound(SoundType.LANTERN),ModItems.LUNCHEON_MEATS,ModItems.CAN_SHELL_ABANDON));
+    public static final RegistryObject<Block> LUNCHEON_MEAT_CAN = BLOCKS.register("luncheon_meat_can",
+            () -> new LuncheonMeatBlock(BlockBehaviour.Properties.of().sound(SoundType.LANTERN),ModItems.LUNCHEON_MEATS,ModItems.CAN_SHELL_ABANDON));
 
     public static final RegistryObject<Block> CAN_SHELL_SMALL_TOAST = registerBlock("can_shell_small_toast",
             () -> new CanShellSmallToastBlock(BlockBehaviour.Properties.of().sound(SoundType.LANTERN)));
@@ -33,7 +32,7 @@ public class ModBlocks {
             () -> new SmallToastBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOL)));
 
     public static final RegistryObject<Block> FRIED_EGG_LUNCHEON_MEAT = registerBlock("fried_egg_luncheon_meat",
-            () -> new FriedEggLuncheonMeatBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOL),Items.BOWL));
+            () -> new FriedEggLuncheonMeatBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOL)));
 
     public static final RegistryObject<LiquidBlock> FLESH_MUD_BLOCK = BLOCKS.register("flesh_mud_block",
             () -> new LiquidBlock(ModFluids.FLESH_MUD,BlockBehaviour.Properties.copy(Blocks.WATER)));

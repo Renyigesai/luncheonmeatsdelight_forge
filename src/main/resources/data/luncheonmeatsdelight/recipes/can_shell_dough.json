@@ -8,7 +8,7 @@
   ],
   "key": {
     "a": {
-      "item": "farmersdelight:wheat_dough"
+      "tag": "forge:dough"
     },
     "b": {
       "item": "luncheonmeatsdelight:can_shell_abandon"
